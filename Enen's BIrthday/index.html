@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, En-En!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="welcome-card">
+
+        <span class="heart heart-one">♡</span>
+        <span class="heart heart-two">♥</span>
+        <span class="heart heart-three">✦</span>
+
+        <h1>Happy Birthday, En-En! 💗</h1>
+
+        <p>Something special, just for you.</p>
+
+        <button class="gift" id="surpriseBtn"
+                aria-label="Open your birthday gift"
+                aria-expanded="false">
+            <span class="gift-body"></span>
+            <span class="gift-lid">
+                <span class="bow-left"></span>
+                <span class="bow-right"></span>
+                <span class="bow-center"></span>
+            </span>
+        </button>
+
+        <p id="instruction">Tap the gift to open it ♡</p>
+
+    </main>
+<section id="menuPage" class="surprise-panel" hidden>
+
+    <h1>A Little Something for You ♡</h1>
+
+    <div class="menu-grid">
+
+        <button class="menu-item" data-page="memoriesPage">
+            <span class="menu-icon">📸</span>
+            <span>Our Memories</span>
+        </button>
+
+        <button class="menu-item" data-page="musicPage">
+            <span class="menu-icon">🎵</span>
+            <span>Songs for You</span>
+        </button>
+
+        <button class="menu-item" data-page="flowersPage">
+            <span class="menu-icon">💐</span>
+            <span>Flowers for You</span>
+        </button>
+
+        <button class="menu-item" data-page="cakePage">
+            <span class="menu-icon">🎂</span>
+            <span>Make a Wish</span>
+        </button>
+
+    </div>
+
+    <p>Choose your surprise!</p>
+
+</section>
+
+<!-- Memories Page -->
+<section id="memoriesPage" class="surprise-panel" hidden>
+
+    <h1>Our Favorite Memories 💗</h1>
+    <p>Little moments I'll always treasure.</p>
+
+    <div class="photo-gallery">
+
+        <figure class="polaroid">
+            <img src="assets/images/photo1.jpeg" alt="Memory 1">
+            <figcaption>Our happy moments</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+            <img src="assets/images/photo2.jpeg" alt="Memory 2">
+            <figcaption>One of my favorites</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+            <img src="assets/images/photo3.jpeg" alt="Memory 3">
+            <figcaption>Unforgettable days</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+            <img src="assets/images/photo4.jpeg" alt="Memory 4">
+            <figcaption>Always grateful for you</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+            <img src="assets/images/photo5.jpeg" alt="Memory 5">
+            <figcaption>More memories to come</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+            <img src="assets/images/photo6.jpeg" alt="Memory 6">
+            <figcaption>My favorite person ♡</figcaption>
+        </figure>
+
+    </div>
+
+    <button class="back-btn">← Back</button>
+
+</section>
+
+<!-- Music Page -->
+<!-- Music Page -->
+<section id="musicPage" class="surprise-panel" hidden>
+
+    <h1>A Song for You ♡</h1>
+
+    <p>A little melody that reminds me of you.</p>
+
+    <div class="music-player">
+
+        <div class="record-display">
+
+            <img
+                class="album-cover"
+                src="assets/images/photo1.jpeg"
+                alt="Our special memory"
+            >
+
+            <div class="vinyl-record" id="vinylRecord">
+                <div class="vinyl-center"></div>
+            </div>
+
+        </div>
+
+        <h2>Written in Your Heart</h2>
+
+        <p class="artist-name">
+            Barbie as The Princess and the Pauper
+        </p>
+
+        <audio id="birthdaySong" controls preload="metadata">
+            <source src="assets/music/song1.mp3" type="audio/mpeg">
+        </audio>
+
+        <p class="music-dedication">
+            No matter where life takes us, I'm grateful
+            that our paths crossed. Happy birthday, En-En! 💗
+        </p>
+
+    </div>
+
+    <button class="back-btn">← Back</button>
+
+</section>
+
+<!-- Flowers Page -->
+<section id="flowersPage" class="surprise-panel" hidden>
+
+    <h1>Flowers for En-En ♡</h1>
+
+    <div class="bouquet" role="img"
+         aria-label="A bouquet of pink and purple tulips">
+
+        <div class="tulip tulip-one">
+            <div class="tulip-bloom"></div>
+            <div class="tulip-leaf"></div>
+        </div>
+
+        <div class="tulip tulip-two">
+            <div class="tulip-bloom"></div>
+            <div class="tulip-leaf"></div>
+        </div>
+
+        <div class="tulip tulip-three">
+            <div class="tulip-bloom"></div>
+            <div class="tulip-leaf"></div>
+        </div>
+
+        <div class="tulip tulip-four">
+            <div class="tulip-bloom"></div>
+            <div class="tulip-leaf"></div>
+        </div>
+
+        <div class="tulip tulip-five">
+            <div class="tulip-bloom"></div>
+            <div class="tulip-leaf"></div>
+        </div>
+
+        <div class="bouquet-wrap"></div>
+        <div class="bouquet-ribbon">🎀</div>
+
+    </div>
+
+    <button class="back-btn">← Back</button>
+
+</section>
+
+<!-- Birthday Cake Page -->
+<section id="cakePage" class="surprise-panel" hidden>
+
+    <h1>Make a Wish, En-En! 🎂</h1>
+
+    <p>Close your eyes and make a special wish.</p>
+
+    <div class="birthday-cake">
+
+        <div class="candles">
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-bottom">
+            <span>♡</span>
+        </div>
+
+        <div class="cake-plate"></div>
+
+    </div>
+
+    <button id="blowCandles" class="wish-btn">
+        Blow Out the Candles ♡
+    </button>
+
+    <!-- Final birthday letter -->
+
+    <div id="birthdayLetter" class="birthday-letter" hidden>
+
+        <img
+            src="assets/images/photo2.jpeg"
+            class="letter-photo"
+            alt="A special birthday memory"
+        >
+
+        <h2>Happy Birthday, En-En! 💗</h2>
+
+        <p>Dear En-En,</p>
+
+        <p>
+            I'm so grateful to have you in my life.
+            Thank you for all the laughter, memories,
+            and little moments we've shared together.
+            feel ko medjo ma shock ka kay medjo daghan
+            ko gift karon pero naa ragyud ko time to make
+            this and I think you deserve it naman.
+        </p>
+
+        <p>
+            I hope this year brings you so much happiness,
+            love, and everything your heart wishes for.
+            Naa lang ko here always to listen sa mga problems mo,
+            You deserve all the beautiful things in life.
+            labyu always I hope next year will also be your
+            year full of hapiness and love. I hope you like
+            this little surprise.
+        </p>
+
+        <p>
+            Happy birthday, and more chika and memories
+            together!
+        </p>
+
+        <p class="letter-signature">
+            Your Bebe,<br>
+            Irah ♡
+        </p>
+
+    </div>
+
+    <button class="back-btn">← Back</button>
+<!-- Photo Viewer -->
+<dialog id="photoViewer">
+    <button id="closeViewer" aria-label="Close photo">×</button>
+    <img id="largePhoto" alt="Enlarged memory">
+    <p id="largeCaption"></p>
+</dialog>
+
+<!-- Connect JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
+</section>

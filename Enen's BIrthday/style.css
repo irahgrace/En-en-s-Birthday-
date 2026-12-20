@@ -1,0 +1,971 @@
+* {
+
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Georgia, serif;
+    color: #69418c;
+
+    background-color: #fff0f8;
+    background-image: conic-gradient(
+        #e9d5ff 25%,
+        #fff0f8 0 50%,
+        #e9d5ff 0 75%,
+        #fff0f8 0
+    );
+
+    background-size: 80px 80px;
+}
+
+/* Welcome card */
+
+.welcome-card {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    padding: 50px 25px;
+    background: #fff8fc;
+    border: 2px solid #c9a5e5;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px #69418c25;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* Gift box */
+
+.gift {
+    position: relative;
+    display: block;
+    width: 190px;
+    height: 190px;
+    margin: 35px auto 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gift-body {
+    position: absolute;
+    width: 150px;
+    height: 110px;
+    bottom: 0;
+    left: 20px;
+    border-radius: 8px;
+    background: #efb4d7;
+    border: 2px solid #c68ab6;
+    box-shadow: 0 10px 20px #b78ac84d;
+}
+
+.gift-body::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #aa86db;
+}
+
+/* Gift lid */
+
+.gift-lid {
+    position: absolute;
+    width: 170px;
+    height: 35px;
+    bottom: 105px;
+    left: 10px;
+    background: #f7c8e5;
+    border: 2px solid #c68ab6;
+    border-radius: 7px;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.gift-lid::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #aa86db;
+}
+
+/* Ribbon */
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    width: 55px;
+    height: 38px;
+    top: -35px;
+    background: #c9a5ef;
+    border: 3px solid #9f75ce;
+}
+
+.bow-left {
+    left: 29px;
+    border-radius: 50% 50% 5% 50%;
+    transform: rotate(25deg);
+}
+
+.bow-right {
+    right: 29px;
+    border-radius: 50% 50% 50% 5%;
+    transform: rotate(-25deg);
+}
+
+.bow-center {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #aa86db;
+    border-radius: 50%;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Gift opening animation */
+
+.gift.opened {
+    animation: none;
+}
+
+.gift.opened .gift-lid {
+    transform: translateY(-65px) rotate(-20deg);
+}
+
+/* Floating decorations */
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    pointer-events: none;
+    animation: float 4s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 15px;
+    left: 20px;
+    color: #e6a2cb;
+}
+
+.heart-two {
+    bottom: 20px;
+    right: 25px;
+    color: #e6a2cb;
+}
+
+.heart-three {
+    top: 20px;
+    right: 25px;
+    color: #ac87dc;
+}
+
+/* Animation */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    .welcome-card {
+        padding: 35px 15px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gift, .heart {
+        animation: none;
+    }
+
+    .gift-lid {
+        transition: none;
+    }
+}
+/* Fix the gift lid animation */
+
+.gift.opened .gift-lid {
+    transform: translateY(-28px) rotate(-15deg);
+}
+
+/* Hide inactive pages */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Surprise pages */
+
+.surprise-panel {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    background: #fff8fc;
+    border: 2px solid #c9a5e5;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px #69418c25;
+    text-align: center;
+    animation: fadeIn 0.7s ease;
+}
+
+/* Menu layout */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 420px;
+    margin: 30px auto;
+}
+
+/* Menu buttons */
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 150px;
+    padding: 15px;
+    background: #fae7f5;
+    border: 2px solid #c9a5e5;
+    border-radius: 20px;
+    color: #69418c;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    background: #ead8fa;
+    box-shadow: 0 8px 20px #69418c25;
+}
+
+.menu-icon {
+    font-size: 60px;
+}
+
+/* Back button */
+
+.back-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #a78bfa;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #8965ce;
+}
+
+/* Page transition */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    .menu-grid {
+        gap: 12px;
+    }
+
+    .menu-item {
+        min-height: 125px;
+        font-size: 14px;
+    }
+
+    .menu-icon {
+        font-size: 45px;
+    }
+}
+/* Memories scrapbook */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px 18px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+/* Polaroid frames */
+
+.polaroid {
+    position: relative;
+    background: #ffffff;
+    padding: 10px 10px 15px;
+    margin: 0;
+    min-width: 0;
+    box-shadow: 0 5px 12px #69418c30;
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+/* Decorative washi tape */
+
+.polaroid::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 22px;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-8deg);
+    background: #d5b3efbb;
+    z-index: 2;
+}
+
+.polaroid:nth-child(even)::before {
+    background: #efacd6bb;
+}
+
+/* Pictures */
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.polaroid figcaption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #69418c;
+    margin-top: 12px;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 5;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 12px;
+    }
+}
+/* Music player */
+
+.music-player {
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    background: #f8e8f7;
+    border: 2px solid #c9a5e5;
+    border-radius: 25px;
+}
+
+/* Album and vinyl layout */
+
+.record-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.album-cover {
+    position: relative;
+    width: 48%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px #69418c35;
+    z-index: 2;
+}
+
+/* Vinyl record */
+
+.vinyl-record {
+    position: relative;
+    width: 48%;
+    aspect-ratio: 1 / 1;
+    margin-left: -20px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        #28232e 0px,
+        #28232e 5px,
+        #43394b 6px,
+        #28232e 8px
+    );
+    box-shadow: 0 5px 15px #00000030;
+    animation: spinRecord 5s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-center {
+    position: absolute;
+    width: 32%;
+    height: 32%;
+    top: 34%;
+    left: 34%;
+    background: #efacd6;
+    border-radius: 50%;
+}
+
+.vinyl-center::after {
+    content: "";
+    position: absolute;
+    width: 12%;
+    height: 12%;
+    top: 44%;
+    left: 44%;
+    background: #28232e;
+    border-radius: 50%;
+}
+
+/* Spin only when music plays */
+
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+
+@keyframes spinRecord {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Song information */
+
+.music-player h2 {
+    margin-bottom: 5px;
+    color: #69418c;
+}
+
+.artist-name {
+    margin-top: 0;
+    color: #9975b5;
+}
+
+.music-player audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.music-dedication {
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vinyl-record {
+        animation: none;
+    }
+}
+/* Interactive flower surprise */
+
+.flower-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 450px;
+    margin: 25px auto;
+}
+
+.flower-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 5px;
+    background: #fae7f5;
+    border: 2px solid #c9a5e5;
+    border-radius: 20px;
+    color: #69418c;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.flower-icon {
+    font-size: 55px;
+    transition: transform 0.3s ease;
+}
+
+.flower-btn:hover .flower-icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.flower-btn.opened {
+    background: #e9d5ff;
+    border-color: #a78bfa;
+}
+
+.flower-label {
+    font-size: 13px;
+}
+
+/* Revealed message */
+
+.flower-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    margin: 25px auto 10px;
+    padding: 20px;
+    background: #fff0f8;
+    border: 2px dashed #c9a5e5;
+    border-radius: 15px;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+#flowerProgress {
+    font-size: 13px;
+    color: #9975b5;
+}
+
+/* Message animation */
+
+.flower-note.reveal {
+    animation: noteReveal 0.5s ease;
+}
+
+@keyframes noteReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .flower-grid {
+        gap: 8px;
+    }
+
+    .flower-icon {
+        font-size: 38px;
+    }
+
+    .flower-note {
+        font-size: 16px;
+    }
+}
+/* Animated tulip bouquet */
+
+.bouquet {
+    position: relative;
+    width: 260px;
+    height: 340px;
+    max-width: 100%;
+    margin: 25px auto;
+    animation: bouquetSway 4s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Tulip stems */
+
+.tulip {
+    position: absolute;
+    bottom: 35px;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 210px;
+    background: #78a78b;
+    border-radius: 10px;
+    transform-origin: bottom center;
+}
+
+/* Tulip petals */
+
+.tulip-bloom {
+    position: absolute;
+    width: 58px;
+    height: 65px;
+    top: -45px;
+    left: -25px;
+    border-radius: 30% 30% 48% 48%;
+    background: var(--flower-color);
+    box-shadow: inset -9px -4px 0 #00000009;
+}
+
+.tulip-bloom::before,
+.tulip-bloom::after {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 57px;
+    top: -10px;
+    border-radius: 60% 10% 45% 45%;
+    background: var(--flower-color);
+}
+
+.tulip-bloom::before {
+    left: 3px;
+    transform: rotate(-15deg);
+}
+
+.tulip-bloom::after {
+    right: 3px;
+    transform: rotate(15deg);
+}
+
+/* Green leaves */
+
+.tulip-leaf {
+    position: absolute;
+    width: 30px;
+    height: 95px;
+    top: 65px;
+    left: 0;
+    background: #9bc4a7;
+    border-radius: 0 100% 0 100%;
+    transform: rotate(-25deg);
+}
+
+/* Individual flower positions and colors */
+
+.tulip-one {
+    --flower-color: #efa2c9;
+    height: 205px;
+    transform: rotate(-29deg);
+}
+
+.tulip-two {
+    --flower-color: #b894df;
+    height: 245px;
+    transform: rotate(-15deg);
+}
+
+.tulip-three {
+    --flower-color: #f4b5db;
+    height: 265px;
+    transform: rotate(0deg);
+}
+
+.tulip-four {
+    --flower-color: #a78bda;
+    height: 235px;
+    transform: rotate(17deg);
+}
+
+.tulip-five {
+    --flower-color: #efa2c9;
+    height: 200px;
+    transform: rotate(30deg);
+}
+
+/* Bouquet wrapping paper */
+
+.bouquet-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 165px;
+    background: linear-gradient(
+        120deg,
+        #e8d5fa,
+        #fff0f8,
+        #d9b8ed
+    );
+    clip-path: polygon(
+        0 0,
+        50% 18%,
+        100% 0,
+        62% 100%,
+        38% 100%
+    );
+}
+
+/* Ribbon */
+
+.bouquet-ribbon {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 56px;
+    z-index: 5;
+}
+
+/* Gentle animation */
+
+@keyframes bouquetSway {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bouquet {
+        animation: none;
+    }
+}
+/* Birthday cake */
+
+.birthday-cake {
+    position: relative;
+    width: 250px;
+    max-width: 100%;
+    height: 230px;
+    margin: 30px auto;
+}
+
+/* Cake plate */
+
+.cake-plate {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 18px;
+    background: #c9a5e5;
+    border-radius: 50%;
+}
+
+/* Bottom cake layer */
+
+.cake-bottom {
+    position: absolute;
+    bottom: 15px;
+    left: 5%;
+    width: 90%;
+    height: 70px;
+    border-radius: 12px;
+    background: #efa2c9;
+    text-align: center;
+    padding-top: 33px;
+    color: #9f75ce;
+    font-size: 25px;
+}
+
+/* Top cake layer */
+
+.cake-top {
+    position: absolute;
+    bottom: 80px;
+    left: 18%;
+    width: 64%;
+    height: 60px;
+    background: #c9a5e5;
+    border-radius: 12px;
+}
+
+/* Cake icing */
+
+.cake-top::before,
+.cake-bottom::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    background: #fff0f8;
+    border-radius: 12px 12px 40% 40%;
+}
+
+/* Candles */
+
+.candles {
+    position: absolute;
+    bottom: 140px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.candle {
+    position: relative;
+    width: 12px;
+    height: 42px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #a78bfa,
+        #a78bfa 8px,
+        white 8px,
+        white 12px
+    );
+}
+
+/* Candle flames */
+
+.flame {
+    position: absolute;
+    top: -29px;
+    left: -3px;
+    width: 18px;
+    height: 25px;
+    background: linear-gradient(
+        #ffd86b,
+        #ff9d53
+    );
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 15px #ffbd65;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(0.85, 1.1);
+    }
+}
+
+.flame.out {
+    opacity: 0;
+    animation: none;
+}
+
+/* Make a wish button */
+
+.wish-btn {
+    background: #a78bfa;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Birthday letter */
+
+.birthday-letter {
+    margin: 30px auto;
+    padding: 25px;
+    background: #fff0f8;
+    border: 2px dashed #c9a5e5;
+    border-radius: 20px;
+    text-align: left;
+    animation: fadeIn 1s ease;
+}
+
+.letter-photo {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 8px solid white;
+    box-shadow: 0 4px 12px #69418c25;
+    margin: 0 auto 25px;
+    transform: rotate(-4deg);
+}
+
+.birthday-letter h2 {
+    text-align: center;
+}
+
+.birthday-letter p {
+    line-height: 1.8;
+}
+
+.letter-signature {
+    text-align: right;
+    font-style: italic;
+}
+
+/* Confetti */
+
+.confetti-piece {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flame {
+        animation: none;
+    }
+
+    .confetti-piece {
+        display: none;
+    }
+}
+
